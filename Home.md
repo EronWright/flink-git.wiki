@@ -23,8 +23,9 @@ The initial design as implemented in GitSink is:
 The GitSource is not yet implemented.  Assumedly it would track the HEAD, reading commits as they become available.  The main problem with this approach is latency (approx. the checkpoint time (500ms by default)).
 
 ### Branching
-Another idea would be to commit objects immediately to a branch, then merge the branch to 'master' at checkpoint time.  A few interesting aspects of this approach:
+Another idea would be to commit objects immediately to a branch, then merge the branch to 'master' at some point.  A few interesting aspects of this approach:
 
 1. Numerous producers could write to separate branches, resolving conflicts eventually with a merge commit.
-2. Consumers could eagerly, speculatively process the contents of the branch.   Most of the time, the subsequent merge will be successful and this could trigger downstream commitments.  Not a general solution.
+2. A merge commit could reorder elements with event-time semantics.
+2. Consumers could *speculatively* process the contents of the branch.   Most of the time, the subsequent merge will be successful and this could trigger downstream effects.
 
