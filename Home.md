@@ -12,7 +12,7 @@ The initial design as implemented in GitSink is:
 2. write each record to the repository as a blob object, and append the resultant ObjectId to an in-memory tree.
 3. at checkpoint time, write a commit object referring to the new tree. 
   1. the tree imposes an ordering on the blobs, by giving each blob a name from 000-NNN.
-  2. each commit reuses the same names from 000-NNN, giving the appearance that the new files replace the old files.
+  2. each commit reuses the same names from 000-NNN, incidentally giving the appearance that the new files replace the old files.
   3. for subsequent checkpoints, record the prior commit as the parent of the new commit.
   4. store the commit id as the checkpoint state.
   5. update the HEAD ref to refer to the latest commit.
