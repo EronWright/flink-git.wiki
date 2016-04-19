@@ -6,6 +6,7 @@ Have a look at the Walkthrough page to see some output.
 
 ### Commit-on-Checkpoint
 The initial design as implemented in GitSink is:
+
 1. at startup, create an empty, bare Git repository.
 2. write each record to the repository as a blob object, and append the resultant ObjectId to an in-memory tree.
 3. at checkpoint time, write a commit object referring to the new tree.   
@@ -22,10 +23,7 @@ The GitSource is not yet implemented.  Assumedly it would track the HEAD, readin
 
 ### Branching
 Another idea would be to commit objects immediately to a branch, then merge the branch to master at checkpoint time.  A few interesting aspects of this approach:
+
 1. Numerous producers could write to separate branches, resolving conflicts eventually with a merge commit.
 2. Consumers could eagerly, speculatively process the contents of the branch.   Most of the time, the subsequent merge will be successful and this could trigger downstream commitments.
 
-
-
-
-Have a look at the unit tests 
