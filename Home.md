@@ -27,5 +27,5 @@ Another idea would be to commit objects immediately to a branch, then merge the 
 
 1. Numerous producers could write to separate branches, resolving conflicts eventually with a merge commit.
 2. A merge commit could reorder elements with event-time semantics.
-2. Consumers could *speculatively* process the contents of the branch.   Most of the time, the subsequent merge will be successful and this could trigger downstream effects.
+2. Consumers could *speculatively* process the contents of the branch.   Most of the time, the subsequent merge will be successful and this could trigger downstream effects including watermarks.
 
