@@ -8,7 +8,7 @@ Have a look at the [Examples](Examples) page to see some output.
 ### Commit-on-Checkpoint
 The initial design as implemented in GitSink is:
 
-1. at startup, create an empty, bare Git repository for each partition.
+1. at startup, create an empty, bare Git repository for each sink instance.
 2. write each record to the repository as a blob object, and append the resultant ObjectId to an in-memory tree.
 3. at checkpoint time, write a commit object referring to the new tree. 
   1. the tree imposes an ordering on the blobs, by giving each blob a name from 000-NNN.
