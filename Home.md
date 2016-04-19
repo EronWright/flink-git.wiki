@@ -1,6 +1,6 @@
 Welcome to the **flink-git** wiki!
 
-Have a look at the Examples page to see some output.
+Have a look at the [Examples](Examples) page to see some output.
 
 ## Design Discussion
 *Designs are based on using the Git low-level object database, not the high-level "porcelain" commands. Please read [Explore Git Internals with the JGit API](http://www.codeaffine.com/2014/10/20/git-internals/) for a good overview of Git's low-level workings.   Refer to the [jgit-cookbook](https://github.com/centic9/jgit-cookbook/blob/master/README.md) for useful snippets.*
