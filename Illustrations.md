@@ -55,6 +55,17 @@ A-B-C           (C+H)-I-J
       D-E-F-G-H
 ```
 
+In case of state recovery:
+```
+    checkpoint 1
+    ↓                 checkpoint 2 (merge commit)
+    ↓                 ↓
+A-B-C     crash       (C+H')-I-J 
+    |\    ↓          /
+    | D-E-F         /
+     \             /
+      D'-E'-F'-G'-H'
+```
 
 ### Repartitioning
 A streaming protocol may allow for repartitioning, e.g. for load balancing.
