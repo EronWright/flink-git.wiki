@@ -1,4 +1,4 @@
-Illustrating some of the concepts we're exploring.
+Illustrating some of the concepts explored in this project.
 
 ### Conventions
 In the following, `A` refers to a commit, `a1` refers to a blob referenced by a commit, and `A-B-C` refers to a chain of commits.
