@@ -57,5 +57,28 @@ A-B-C           (C+H)-I-J
 
 
 ### Repartitioning
-A streaming protocol may allow for repartitioning, e.g. for load balancing.  Semantics:
+A streaming protocol may allow for repartitioning, e.g. for load balancing.
 
+```
+        merge
+        ↓       split
+A-C-E   ↓       ↓ J-L-N
+     \  ↓       ↓/
+      (E+F)-G-H-I
+     /           \
+B-D-F             K-M-O
+```
+
+### Tracking
+Coordinating the producer(s) and consumers(s) may be facilitated by the streaming system.
+- mutual exclusion
+- correctness
+
+The reflog is the git mechanism for easily tracking changes such branching and merging.  
+
+```
+734713b... PARTITION-1@{0}: commit: batch of 10 elements
+1c002dd... PARTITION-1@{1}: commit: batch of 42 elements
+d921970... PARTITION-1@{2}: merge: checkpointId: 455822353482
+...
+```
