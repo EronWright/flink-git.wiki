@@ -93,3 +93,22 @@ The reflog is the git mechanism for easily tracking changes such branching and m
 d921970... PARTITION-1@{2}: merge: checkpointId: 455822353482
 ...
 ```
+
+
+Multi Producer
+```
+    checkpoint 1
+    ↓             checkpoint 2 (merge commit)
+    ↓             ↓
+A-B-C           (C+H)-I-J                  <-----    producer 1
+     \         /
+      D-E-F-G-H
+
+
+    checkpoint 1
+    ↓             checkpoint 2 (merge commit)
+    ↓             ↓
+M-N-O           (O+T)-U-V                  <------   producer 2
+     \         /
+      P-Q-R-S-T
+```
