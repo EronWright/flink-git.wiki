@@ -95,7 +95,7 @@ d921970... PARTITION-1@{2}: merge: checkpointId: 455822353482
 ```
 
 
-Multi Producer
+### Multi Producer
 ```
     checkpoint 1
     ↓             checkpoint 2 (merge commit)
